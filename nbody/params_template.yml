@@ -1,0 +1,174 @@
+# SWIFT parameters: isolated MW-mass halo (live DM + rotating hot gas), EAGLE subgrid physics.
+# Every physical value cites its source; [num] marks a numerical choice (SWIFT default or example value).
+# Placeholders in {braces} are filled by nbody/run_swift.py.
+# Physics references: Schaye+2015 (S15, EAGLE, arXiv:1407.7040); Wiersma+2009a,b; Schaye & Dalla Vecchia 2008;
+# Dalla Vecchia & Schaye 2012; Borrow+2022 (SPHENIX); Schaller+2024 (SWIFT).
+
+MetaData:
+  run_name: MW-isolated-halo-EAGLE
+
+InternalUnitSystem:
+  UnitMass_in_cgs:     1.98841e43     # 1e10 Msun
+  UnitLength_in_cgs:   3.08567758e21  # 1 kpc
+  UnitVelocity_in_cgs: 1e5            # 1 km/s   -> time unit 0.9778 Gyr
+  UnitCurrent_in_cgs:  1
+  UnitTemp_in_cgs:     1
+
+Gravity:
+  eta:                       0.025    # [num] time-step accuracy (SWIFT example value)
+  MAC:                       geometric
+  theta_cr:                  0.7      # [num] tree opening angle; force errors in Schaller+2024 Sec. 4
+  use_tree_below_softening:  1
+  max_physical_DM_softening:     {eps}  # S15 Table 2 (Recal 0.35 / Ref 0.70 proper kpc)
+  max_physical_baryon_softening: {eps}  # S15 Table 2
+
+TimeIntegration:
+  time_begin: 0.
+  time_end:   {t_end}               # internal units (0.9778 Gyr)
+  dt_min:     1e-10
+  dt_max:     1e-2
+
+Snapshots:
+  basename:    {snapdir}/snap
+  time_first:  0.
+  delta_time:  {dt_snap}
+  compression: 4
+  select_output_on: 1
+  select_output:    {select}
+  recording_triggers_part:  [-1, -1]
+  recording_triggers_bpart: [-1, -1]
+
+Restarts:                           # [num] dump restart files so a finished run can be extended in time
+  enable:      1
+  onexit:      1
+  delta_hours: 0.5
+
+Statistics:
+  delta_time: 1e-3
+  time_first: 0.
+
+Scheduler:
+  max_top_level_cells: 16
+
+InitialConditions:
+  file_name: {ics}
+  periodic:  0
+  stars_smoothing_length: 0.5
+
+SPH:
+  resolution_eta:      1.2          # Borrow+2022 Eq. 7 choice eta = 1.2
+  CFL_condition:       0.2          # [num] SWIFT default/SPHENIX test value
+  h_min_ratio:         0.01         # [num]
+  h_max:               50.          # [num] kpc; caps h only in the near-empty outskirts (r > 1.5 R200)
+  minimal_temperature: 100.         # [num] K; the EAGLE cooling tables start at 10^2 K
+  H_ionization_temperature: 1e4
+  H_mass_fraction:     0.752        # S15 Table 1: Y = 0.248 (so X = 0.752 for Z = 0)
+
+Stars:
+  resolution_eta:      1.1642       # [num] SWIFT EAGLE example (48 neighbours, S15 Sec. 4.4 uses 48 for enrichment)
+  h_tolerance:         7e-3
+  overwrite_birth_time: 1
+  birth_time:          -1.
+  timestep_age_threshold_Myr: 10.
+  max_timestep_young_Myr:     0.1
+  max_timestep_old_Myr:       1.0
+  luminosity_filename: {tables}/photometry
+
+# Wiersma, Schaye & Smith 2009a: element-by-element cooling in photo-ionization equilibrium with the
+# Haardt & Madau (2001) UV/X-ray background. With no cosmology SWIFT evaluates the tables at z = 0.
+EAGLECooling:
+  dir_name:            {tables}/coolingtables/
+  H_reion_z:           11.5         # S15 Sec. 4.2: H reionization at z = 11.5 (inactive without cosmology)
+  H_reion_eV_p_H:      2.0          # S15 Sec. 4.2
+  He_reion_z_centre:   3.5          # S15 Sec. 4.2: Gaussian centred on z = 3.5
+  He_reion_z_sigma:    0.5          # S15 Sec. 4.2: sigma(z) = 0.5
+  He_reion_eV_p_H:     2.0          # S15 Sec. 4.2: 2 eV per proton mass
+
+# Primordial gas: S15 Table 1, Y = 0.248. The halo starts unenriched; metals come from stars (Wiersma+2009b).
+EAGLEChemistry:
+  init_abundance_metal:     0.0
+  init_abundance_Hydrogen:  0.752
+  init_abundance_Helium:    0.248
+  init_abundance_Carbon:    0.0
+  init_abundance_Nitrogen:  0.0
+  init_abundance_Oxygen:    0.0
+  init_abundance_Neon:      0.0
+  init_abundance_Magnesium: 0.0
+  init_abundance_Silicon:   0.0
+  init_abundance_Iron:      0.0
+
+# Star formation: pressure law (Schaye & Dalla Vecchia 2008), S15 Sec. 4.3
+EAGLEStarFormation:
+  SF_threshold:                      Zdep
+  SF_model:                          PressureLaw
+  KS_normalisation:                  1.515e-4   # S15 Sec. 4.3: A (Chabrier; Kennicutt 1998 / 1.65)
+  KS_exponent:                       1.4        # S15 Sec. 4.3: n = 1.4
+  min_over_density:                  57.7       # S15 Sec. 4.3; inactive here (no cosmic mean density without cosmology)
+  KS_high_density_threshold_H_p_cm3: 1e3        # S15 Sec. 4.3: steepens to n = 2 above n_H = 10^3
+  KS_high_density_exponent:          2.0
+  EOS_entropy_margin_dex:            0.5        # S15 Sec. 4.3 (DS12): log T < log T_eos + 0.5
+  threshold_norm_H_p_cm3:            0.1        # S15 Eq. 2 (Schaye 2004): 10^-1 cm^-3 (Z/0.002)^-0.64
+  threshold_Z0:                      0.002      # S15 Eq. 2
+  threshold_slope:                   -0.64      # S15 Eq. 2
+  threshold_max_density_H_p_cm3:     10.0       # S15 Sec. 4.3: upper limit n*_H = 10 cm^-3
+  threshold_temperature1_K:          1000
+  threshold_temperature2_K:          31622
+  threshold_number_density_H_p_cm3:  10
+  gas_fraction:                      1.0        # S15/SD08: f_g = 1
+
+# Pressure floors, S15 Sec. 4.3: P ∝ rho^4/3 with T_eos = 8000 K at n_H = 0.1 cm^-3
+# (equivalent to the 800 K at 10^-4 cm^-3 used below), plus an 8000 K floor for n_H > 10^-5 cm^-3.
+EAGLEEntropyFloor:
+  Jeans_density_threshold_H_p_cm3: 0.1
+  Jeans_over_density_threshold:    10.
+  Jeans_temperature_norm_K:        8000.
+  Jeans_gamma_effective:           1.3333333
+  Cool_density_threshold_H_p_cm3:  1e-5
+  Cool_over_density_threshold:     10.
+  Cool_temperature_norm_K:         8000.
+  Cool_gamma_effective:            1.
+
+# Stellar feedback & enrichment: S15 Sec. 4.4-4.5, Dalla Vecchia & Schaye 2012, Wiersma+2009b
+EAGLEFeedback:
+  use_SNII_feedback:     1
+  use_SNIa_feedback:     1
+  use_AGB_enrichment:    1
+  use_SNII_enrichment:   1
+  use_SNIa_enrichment:   1
+  filename:              {tables}/yieldtables/
+  IMF_min_mass_Msun:     0.1        # Chabrier IMF, 0.1-100 Msun (S15 Sec. 4.4)
+  IMF_max_mass_Msun:     100.0
+  SNII_min_mass_Msun:    6.0        # S15 Sec. 4.5.1: 6-100 Msun stars give 1e51 erg each
+  SNII_max_mass_Msun:    100.0
+  SNII_feedback_model:   Random     # DS12: heated neighbours chosen stochastically
+  SNII_sampled_delay:    0
+  SNII_wind_delay_Gyr:   0.03       # DS12 Sec. 2 / S15: t_SN = 3e7 yr
+  SNII_delta_T_K:        3.16228e7  # S15/DS12: Delta T = 10^7.5 K
+  SNII_delta_v_km_p_s:   200        # unused by the thermal model
+  SNII_energy_erg:       1.0e51
+  SNII_energy_fraction_function:  EAGLE        # S15 Eq. 7
+  SNII_energy_fraction_min:       0.3          # S15 Sec. 4.5.1: f_th,min = 0.3
+  SNII_energy_fraction_max:       3.0          # S15: f_th,max = 3
+  SNII_energy_fraction_Z_0:       0.00127      # S15: 0.1 Zsun, Zsun = 0.0127
+  SNII_energy_fraction_n_0_H_p_cm3: {nH0}      # S15 Table 3 (Recal 0.25 / Ref 0.67)
+  SNII_energy_fraction_n_Z:       0.8686       # S15: n_Z = 2/ln10
+  SNII_energy_fraction_n_n:       {n_n}        # S15 Table 3 (Recal 1/ln10 / Ref 2/ln10)
+  SNII_energy_fraction_use_birth_density:     1   # S15 Eq. 7 uses n_H,birth
+  SNII_energy_fraction_use_birth_metallicity: 0
+  SNIa_DTD:                   Exponential   # S15 Eq. 3
+  SNIa_DTD_delay_Gyr:         0.04          # [num] SWIFT EAGLE default (not specified in S15)
+  SNIa_DTD_exp_timescale_Gyr: 2.0           # S15: tau = 2 Gyr
+  SNIa_DTD_exp_norm_p_Msun:   0.002         # S15: nu = 2e-3 per Msun
+  SNIa_energy_erg:            1.0e51
+  AGB_ejecta_velocity_km_p_s: 10.0
+  stellar_evolution_age_cut_Gyr:   0.1
+  stellar_evolution_sampling_rate: 10
+  SNII_yield_factor_Hydrogen: 1.0
+  SNII_yield_factor_Helium:   1.0
+  SNII_yield_factor_Carbon:   1.0
+  SNII_yield_factor_Nitrogen: 1.0
+  SNII_yield_factor_Oxygen:   1.0
+  SNII_yield_factor_Neon:     1.0
+  SNII_yield_factor_Magnesium: 1.0
+  SNII_yield_factor_Silicon:  1.0
+  SNII_yield_factor_Iron:     1.0

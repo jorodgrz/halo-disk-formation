@@ -1,0 +1,192 @@
+{
+ "planck2018": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "bryan_norman1998": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "nfw1997": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "dutton_maccio2014": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "fakhouri2010": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "bullock2001": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "mmw1998": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "gnedin2004": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "kennicutt1998": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "madau_dickinson2014": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "mqt2005": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "moster2013": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "bhg2016": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "kravtsov2013": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "dekel_birnboim2006": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "vdkf2011": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "makino1998": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "ubler2019": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "narayan_jog2002": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "bird2013": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "schaller2024": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "borrow2022": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "schaye2015": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "crain2015": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "wiersma2009a": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "wiersma2009b": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "schaye_dv2008": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "dv_schaye2012": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "schaye2004": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "kaufmann2007": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "kazantzidis2004": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "power2003": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "ludlow2020": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "dehnen_aly2012": {
+  "pdf": true,
+  "html_source": "cached",
+  "html": true
+ },
+ "ludlow2019": {
+  "pdf": true,
+  "html_source": "https://arxiv.org/html/1903.10110",
+  "html": true
+ },
+ "ludlow2021": {
+  "pdf": true,
+  "html_source": "https://arxiv.org/html/2105.03561",
+  "html": true
+ },
+ "wilkinson2023": {
+  "pdf": true,
+  "html_source": "https://arxiv.org/html/2208.07623",
+  "html": true
+ },
+ "colibre2026": {
+  "pdf": true,
+  "html_source": "https://arxiv.org/html/2508.21126",
+  "html": true
+ }
+}

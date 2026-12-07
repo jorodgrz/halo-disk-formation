@@ -1,0 +1,809 @@
+{
+ "_doc": "Every equation/value used in code or validation. Each claim must be found (all tokens within `window` normalized chars) in both the PDF text and the HTML text of its paper, and its `code` expression (if any) must evaluate True. Checked by scripts/verify_literature.py. Normalization: unicode minus->'-', '\\pm'->'\u00b1', LaTeX braces/\\rm/\\left/\\right/spacing removed, all whitespace removed.",
+ "claims": [
+  {
+   "id": "planck_H0",
+   "paper": "planck2018",
+   "where": "Table 2, TT,TE,EE+lowE+lensing+BAO",
+   "statement": "H0 = 67.66 km/s/Mpc",
+   "pdf": [
+    "67.66"
+   ],
+   "html": [
+    "67.66"
+   ],
+   "code": "abs(cosmo.COSMO.H0.value - 67.66) < 1e-9"
+  },
+  {
+   "id": "planck_Om",
+   "paper": "planck2018",
+   "where": "Table 2",
+   "statement": "Omega_m = 0.3111 (incl. massive neutrinos)",
+   "pdf": [
+    "0.3111"
+   ],
+   "html": [
+    "0.3111"
+   ],
+   "code": "abs(cosmo.COSMO.Om0 + cosmo.COSMO.Onu0 - 0.3111) < 3e-4"
+  },
+  {
+   "id": "planck_Obh2",
+   "paper": "planck2018",
+   "where": "Table 2",
+   "statement": "Omega_b h^2 = 0.02242",
+   "pdf": [
+    "0.02242"
+   ],
+   "html": [
+    "0.02242"
+   ],
+   "code": "abs(cosmo.COSMO.Ob0 * cosmo.COSMO.h**2 - 0.02242) < 2e-5"
+  },
+  {
+   "id": "nfw97_profile",
+   "paper": "nfw1997",
+   "where": "Eq. 1",
+   "statement": "rho/rho_crit = delta_c / [(r/r_s)(1 + r/r_s)^2]",
+   "pdf": [
+    "\u03b4c",
+    "\u03c1crit"
+   ],
+   "html": [
+    "\\delta_c\\over(r/r_s)(1+r/r_s)^2"
+   ],
+   "code": "(lambda r: abs((np.gradient(H.nfw_mass(r,1e12,200.,10.),r)/(4*np.pi*r**2))[100]/(1/((r[100]/20)*(1+r[100]/20)**2)) / ((np.gradient(H.nfw_mass(r,1e12,200.,10.),r)/(4*np.pi*r**2))[300]/(1/((r[300]/20)*(1+r[300]/20)**2))) - 1) < 1e-4)(np.logspace(-1,2.3,500))"
+  },
+  {
+   "id": "dm14_a",
+   "paper": "dutton_maccio2014",
+   "where": "Eq. 11",
+   "statement": "a = 0.520 + (0.905 - 0.520) exp(-0.617 z^1.21)",
+   "pdf": [
+    "0.520+(0.905-0.520)",
+    "0.617z",
+    "1.21"
+   ],
+   "html": [
+    "0.520+(0.905-0.520)",
+    "0.617z^1.21"
+   ],
+   "code": "all(abs(np.log10(H.c200c_dutton_maccio(1e12/cosmo.h, z)) - (0.520 + 0.385*np.exp(-0.617*z**1.21))) < 1e-12 for z in [0, 0.5, 2, 5])"
+  },
+  {
+   "id": "dm14_b",
+   "paper": "dutton_maccio2014",
+   "where": "Eq. 10",
+   "statement": "b = -0.101 + 0.026 z, mass in 1e12 h^-1 Msun",
+   "pdf": [
+    "b=-0.101+0.026z"
+   ],
+   "html": [
+    "b=-0.101+0.026z"
+   ],
+   "code": "all(abs(np.log10(H.c200c_dutton_maccio(1e13/cosmo.h, z)) - np.log10(H.c200c_dutton_maccio(1e12/cosmo.h, z)) - (-0.101 + 0.026*z)) < 1e-12 for z in [0, 1, 3])"
+  },
+  {
+   "id": "dm14_range",
+   "paper": "dutton_maccio2014",
+   "where": "Sec. 6",
+   "statement": "fits valid between z = 5 and z = 0 (the N-body ICs use z = 0 only)",
+   "pdf": [
+    "validbetweenredshiftsz=5andz=0"
+   ],
+   "html": [
+    "validbetweenredshiftsz=5andz=0"
+   ],
+   "code": "abs(H.c200c_dutton_maccio(1.1e12, 0.0) - 10**(0.905 - 0.101*np.log10(1.1e12*cosmo.h/1e12))) < 1e-12"
+  },
+  {
+   "id": "bullock01_def",
+   "paper": "bullock2001",
+   "where": "Eq. 5",
+   "statement": "lambda' = J / (sqrt2 M V R)",
+   "pdf": [
+    "\u03bb\u2032",
+    "J"
+   ],
+   "html": [
+    "\\lambda^\\prime\\equiv\\fracJ\\sqrt2MVR"
+   ]
+  },
+  {
+   "id": "bullock01_lognormal",
+   "paper": "bullock2001",
+   "where": "Sec. 3, Fig. 1",
+   "statement": "lognormal, lambda'_0 = 0.035 +/- 0.005, sigma = 0.50 +/- 0.03",
+   "pdf": [
+    "0.035\u00b10.005",
+    "0.50\u00b10.03"
+   ],
+   "html": [
+    "0.035\u00b10.005",
+    "0.50\u00b10.03"
+   ],
+   "code": "P.SPIN_LAMBDA == 0.035"
+  },
+  {
+   "id": "moster13_form",
+   "paper": "moster2013",
+   "where": "Eq. 2",
+   "statement": "m/M = 2N [(M/M1)^-beta + (M/M1)^gamma]^-1",
+   "pdf": [
+    "2N",
+    "\u2212\u03b2",
+    "\u03b3"
+   ],
+   "html": [
+    "2N",
+    "M_1",
+    "\\beta",
+    "\\gamma"
+   ],
+   "code": "abs(F.moster13_mstar(10**11.59, 0) / 10**11.59 - 0.0351) < 1e-12"
+  },
+  {
+   "id": "moster13_z",
+   "paper": "moster2013",
+   "where": "Eqs. 11-14",
+   "statement": "X(z) = X10 + X11 z/(z+1)",
+   "pdf": [
+    "M10+M11(1-a)"
+   ],
+   "html": [
+    "M_10+M_11\\fraczz+1",
+    "N_10+N_11\\fraczz+1"
+   ]
+  },
+  {
+   "id": "moster13_table",
+   "paper": "moster2013",
+   "where": "Table 1",
+   "statement": "M10=11.590, M11=1.195, N10=0.0351, N11=-0.0247, beta10=1.376, beta11=-0.826, gamma10=0.608, gamma11=0.329",
+   "pdf": [
+    "11.590",
+    "1.195",
+    "0.0351",
+    "-0.0247",
+    "1.376",
+    "-0.826",
+    "0.608",
+    "0.329"
+   ],
+   "html": [
+    "11.590",
+    "1.195",
+    "0.0351",
+    "-0.0247",
+    "1.376",
+    "-0.826",
+    "0.608",
+    "0.329"
+   ],
+   "window": 1500,
+   "code": "abs(F.moster13_mstar(10**(11.59+1.195*0.5), 1.0) / 10**(11.59+1.195*0.5) - (0.0351-0.0247*0.5)) < 1e-12"
+  },
+  {
+   "id": "moster13_mdef",
+   "paper": "moster2013",
+   "where": "Sec. 2.1",
+   "statement": "halo masses w.r.t. 200 times the critical density; Chabrier IMF",
+   "pdf": [
+    "200timesthecritical"
+   ],
+   "html": [
+    "200timesthecritical"
+   ]
+  },
+  {
+   "id": "bhg16_theta0",
+   "paper": "bhg2016",
+   "where": "Sec. 6.4 summary",
+   "statement": "Theta0 = 238 +/- 15 km/s",
+   "pdf": [
+    "238\u00b115"
+   ],
+   "html": [
+    "238\u00b115"
+   ]
+  },
+  {
+   "id": "bhg16_R0",
+   "paper": "bhg2016",
+   "where": "Sec. 3.2",
+   "statement": "R0 = 8.2 +/- 0.1 kpc",
+   "pdf": [
+    "R0=8.2\u00b10.1kpc"
+   ],
+   "html": [
+    "8.2\u00b10.1"
+   ]
+  },
+  {
+   "id": "bhg16_Rd",
+   "paper": "bhg2016",
+   "where": "Sec. 5 summary",
+   "statement": "thin disk radial scale length 2.6 +/- 0.5 kpc",
+   "pdf": [
+    "2.6\u00b10.5kpc"
+   ],
+   "html": [
+    "2.6\u00b10.5kpc,thindiskradialscalelength"
+   ]
+  },
+  {
+   "id": "bhg16_zt",
+   "paper": "bhg2016",
+   "where": "Sec. 5 summary",
+   "statement": "thin disk vertical scale length 300 +/- 50 pc at R0",
+   "pdf": [
+    "300\u00b150pc"
+   ],
+   "html": [
+    "300\u00b150pc,thindiskverticalscalelength"
+   ]
+  },
+  {
+   "id": "bhg16_zT",
+   "paper": "bhg2016",
+   "where": "Sec. 5 summary",
+   "statement": "thick disk vertical scale length 900 +/- 180 pc",
+   "pdf": [
+    "900\u00b1180pc"
+   ],
+   "html": [
+    "900\u00b1180pc,thickdiskverticalscalelength"
+   ]
+  },
+  {
+   "id": "bhg16_sigz",
+   "paper": "bhg2016",
+   "where": "Sec. 5 summary",
+   "statement": "old thin disk sigma_z = 25 +/- 5 km/s; thick disk sigma_z = 50 +/- 5 km/s",
+   "pdf": [
+    "25\u00b15",
+    "50\u00b15"
+   ],
+   "html": [
+    "25\u00b15",
+    "oldthindiskverticalvelocitydispersion"
+   ]
+  },
+  {
+   "id": "bhg16_mstar",
+   "paper": "bhg2016",
+   "where": "Sec. 1",
+   "statement": "total stellar mass 5 +/- 1 e10 Msun",
+   "pdf": [
+    "5\u00b11\u00d71010"
+   ],
+   "html": [
+    "5\u00b11\\times10^10"
+   ]
+  },
+  {
+   "id": "bhg16_m200",
+   "paper": "bhg2016",
+   "where": "Sec. 6.3",
+   "statement": "M200 = 1.1 +/- 0.3 e12 Msun",
+   "pdf": [
+    "1.1\u00b10.3\u00d71012"
+   ],
+   "html": [
+    "1.1\u00b10.3\\times10^12"
+   ],
+   "code": "P.M200C == 1.1e12"
+  },
+  {
+   "id": "kravtsov13",
+   "paper": "kravtsov2013",
+   "where": "Sec. IV.1",
+   "statement": "r_1/2 = 0.015 R200 (normalization 0.015 +/- 0.0007, scatter 0.20 dex)",
+   "pdf": [
+    "0.015\u00b10.0007",
+    "0.20\u00b10.016dex"
+   ],
+   "html": [
+    "0.015\u00b10.0007",
+    "0.20\u00b10.016dex"
+   ]
+  },
+  {
+   "id": "kravtsov13_def",
+   "paper": "kravtsov2013",
+   "where": "Sec. I",
+   "statement": "R200 w.r.t. critical density",
+   "pdf": [
+    "criticaldensity"
+   ],
+   "html": [
+    "criticaldensity"
+   ]
+  },
+  {
+   "id": "s15_ks",
+   "paper": "schaye2015",
+   "where": "Sec. 4.3",
+   "statement": "KS law A = 1.515e-4 Msun/yr/kpc^2 (Chabrier), n = 1.4",
+   "pdf": [
+    "A=1.515\u00d710-4",
+    "n=1.4"
+   ],
+   "html": [
+    "A=1.515\\times10^-4",
+    "n=1.4"
+   ],
+   "code": "YML('KS_normalisation')==1.515e-4 and YML('KS_exponent')==1.4"
+  },
+  {
+   "id": "s15_ks_highdens",
+   "paper": "schaye2015",
+   "where": "Sec. 4.3",
+   "statement": "n increased to 2 for n_H > 1e3 cm^-3",
+   "pdf": [
+    "Weincreasento2fornH>103cm-3"
+   ],
+   "html": [
+    "Weincreasento2forn_H>10^3cm^-3"
+   ],
+   "code": "YML('KS_high_density_threshold_H_p_cm3')==1e3 and YML('KS_high_density_exponent')==2.0"
+  },
+  {
+   "id": "s15_threshold_cap",
+   "paper": "schaye2015",
+   "where": "Sec. 4.3",
+   "statement": "Schaye (2004) threshold capped at n*_H = 10 cm^-3; X = 0.752; overdensity > 57.7",
+   "pdf": [
+    "X=0.752",
+    "upperlimitofn\u2217H=10cm-3"
+   ],
+   "html": [
+    "X=0.752",
+    "upperlimitofn_H^*=10cm^-3",
+    "57.7timesthecosmicmean"
+   ],
+   "window": 900,
+   "code": "YML('threshold_max_density_H_p_cm3')==10.0 and YML('H_mass_fraction')==0.752 and YML('min_over_density')==57.7"
+  },
+  {
+   "id": "s15_threshold_Z",
+   "paper": "schaye2015",
+   "where": "Eq. 2",
+   "statement": "n*_H(Z) = 0.1 cm^-3 (Z/0.002)^-0.64",
+   "pdf": [
+    "0.002",
+    "-0.64"
+   ],
+   "html": [
+    "n_H^*(Z)=10^-1cm^-3(Z\\over0.002)^-0.64"
+   ],
+   "window": 300,
+   "code": "YML('threshold_norm_H_p_cm3')==0.1 and YML('threshold_Z0')==0.002 and YML('threshold_slope')==-0.64"
+  },
+  {
+   "id": "s15_eos_margin",
+   "paper": "schaye2015",
+   "where": "Sec. 4.3",
+   "statement": "SF eligible if log T < log T_eos + 0.5",
+   "pdf": [
+    "log10T<log10Teos+0.5"
+   ],
+   "html": [
+    "\\log_10T<\\log_10T_eos+0.5"
+   ],
+   "code": "YML('EOS_entropy_margin_dex')==0.5"
+  },
+  {
+   "id": "s15_eos",
+   "paper": "schaye2015",
+   "where": "Sec. 4.3",
+   "statement": "P_eos \u221d rho^4/3, T_eos = 8e3 K at n_H = 0.1 cm^-3; 8000 K floor for n_H > 1e-5",
+   "pdf": [
+    "Teos=8\u00d710KatnH=10cm"
+   ],
+   "html": [
+    "T_eos=8\\times10^3Katn_H=10^-1cm^-3"
+   ],
+   "code": "YML('Jeans_temperature_norm_K')==8000. and YML('Jeans_density_threshold_H_p_cm3')==0.1 and abs(YML('Jeans_gamma_effective')-4/3)<1e-6"
+  },
+  {
+   "id": "s15_floor8000",
+   "paper": "schaye2015",
+   "where": "Sec. 4.3",
+   "statement": "temperature floor 8000 K for n_H > 1e-5 cm^-3",
+   "pdf": [
+    "floorof8000KfordensitiesnH>10-5cm-3"
+   ],
+   "html": [
+    "floorof8000Kfordensitiesn_H>10^-5cm^-3"
+   ],
+   "code": "YML('Cool_temperature_norm_K')==8000. and YML('Cool_density_threshold_H_p_cm3')==1e-5 and YML('Cool_gamma_effective')==1."
+  },
+  {
+   "id": "s15_primordial_Y",
+   "paper": "schaye2015",
+   "where": "Table 1",
+   "statement": "primordial helium abundance Y = 0.248",
+   "pdf": [
+    "Y0.248"
+   ],
+   "html": [
+    "Y0.248"
+   ],
+   "code": "YML('init_abundance_Helium')==0.248 and YML('init_abundance_metal')==0.0"
+  },
+  {
+   "id": "s15_snii_range",
+   "paper": "schaye2015",
+   "where": "Sec. 4.5.1",
+   "statement": "stars 6-100 Msun explode as SNII with 1e51 erg",
+   "pdf": [
+    "intherange6-100Meachyield1051erg"
+   ],
+   "html": [
+    "6-100M_\\odotexplode"
+   ],
+   "code": "YML('SNII_min_mass_Msun')==6.0 and YML('SNII_max_mass_Msun')==100.0"
+  },
+  {
+   "id": "s15_tsn",
+   "paper": "schaye2015",
+   "where": "Sec. 4.5",
+   "statement": "SNII energy injected once, at stellar age 3e7 yr",
+   "pdf": [
+    "thestellarparticlehasreachedtheage",
+    "3\u00d7107yr"
+   ],
+   "html": [
+    "reachedtheage3\\times10^7yr"
+   ],
+   "window": 120,
+   "code": "YML('SNII_wind_delay_Gyr')==0.03 and YML('SNII_sampled_delay')==0"
+  },
+  {
+   "id": "s15_deltaT",
+   "paper": "schaye2015",
+   "where": "Sec. 4.4-4.5",
+   "statement": "Delta T = 10^7.5 K for SN heating",
+   "pdf": [
+    "\u2206T107.5K"
+   ],
+   "html": [
+    "\\DeltaT=10^7.5K"
+   ],
+   "code": "abs(YML('SNII_delta_T_K')-10**7.5)/10**7.5<1e-5"
+  },
+  {
+   "id": "s15_fth",
+   "paper": "schaye2015",
+   "where": "Sec. 4.5.1, Eq. 7",
+   "statement": "f_th,max = 3, f_th,min = 0.3; Zsun = 0.0127; n_Z = 2/ln10",
+   "pdf": [
+    "fth,max=3andfth,min=",
+    "0.3"
+   ],
+   "html": [
+    "f_th,max=3andf_th,min=0.3"
+   ],
+   "window": 150,
+   "code": "YML('SNII_energy_fraction_max')==3.0 and YML('SNII_energy_fraction_min')==0.3 and abs(YML('SNII_energy_fraction_Z_0')-0.1*0.0127)<1e-9 and abs(YML('SNII_energy_fraction_n_Z')-2/np.log(10))<1e-4"
+  },
+  {
+   "id": "s15_zsun",
+   "paper": "schaye2015",
+   "where": "Sec. 4.5.1, Eq. 6",
+   "statement": "solar metallicity Z = 0.0127; n_Z = n_n = 2/ln10 (Ref)",
+   "pdf": [
+    "Z=0.0127isthesolarmetallicity"
+   ],
+   "html": [
+    "Z_\\odot=0.0127isthesolarmetallicity"
+   ]
+  },
+  {
+   "id": "s15_nz",
+   "paper": "schaye2015",
+   "where": "Sec. 4.5.1",
+   "statement": "n_Z = n_n = 2/ln10 (Ref model)",
+   "pdf": [
+    "WeusenZ=nn=2/ln10"
+   ],
+   "html": [
+    "Weusen_Z=n_n=2/\\ln10"
+   ]
+  },
+  {
+   "id": "s15_table3_recal",
+   "paper": "schaye2015",
+   "where": "Table 3",
+   "statement": "Recal: n_H,0 = 0.25 cm^-3, n_n = 1/ln10; Ref: 0.67, 2/ln10",
+   "pdf": [
+    "Ref0.672/ln10",
+    "Recal0.251/ln10"
+   ],
+   "html": [
+    "Ref0.672/\\ln10",
+    "Recal0.251/\\ln10"
+   ],
+   "window": 300,
+   "code": "RS.RECAL['nH0']==0.25 and abs(RS.RECAL['n_n']-1/np.log(10))<1e-4 and RS.REF['nH0']==0.67 and abs(RS.REF['n_n']-2/np.log(10))<1e-4"
+  },
+  {
+   "id": "s15_snia",
+   "paper": "schaye2015",
+   "where": "Eq. 3, Sec. 4.4",
+   "statement": "SNIa exponential DTD, tau = 2 Gyr, nu = 2e-3 per Msun",
+   "pdf": [
+    "\u03c4=2Gyr",
+    "\u03bd=2\u00d710-3"
+   ],
+   "html": [
+    "\\tau=2Gyrand\\nu=2\\times10^-3"
+   ],
+   "window": 200,
+   "code": "YML('SNIa_DTD_exp_timescale_Gyr')==2.0 and YML('SNIa_DTD_exp_norm_p_Msun')==0.002"
+  },
+  {
+   "id": "s15_table2_res",
+   "paper": "schaye2015",
+   "where": "Table 2",
+   "statement": "L025N0752 (Recal): m_g = 2.26e5, m_dm = 1.21e6 Msun, eps_prop = 0.35 kpc; L100N1504: 1.81e6, 9.70e6, 0.70",
+   "pdf": [
+    "L025N07522575232.26\u00d71051.21\u00d71061.330.35",
+    "L100N1504100150431.81\u00d7106"
+   ],
+   "html": [
+    "L025N075225752^32.26\\times10^51.21\\times10^61.330.35"
+   ],
+   "window": 400,
+   "code": "MI.RES['recal']=={'m_gas':2.26e5,'eps':0.35} and MI.RES['ref']=={'m_gas':1.81e6,'eps':0.70}"
+  },
+  {
+   "id": "w09a_hm01",
+   "paper": "wiersma2009a",
+   "where": "Sec. 2",
+   "statement": "cooling tables computed for the Haardt & Madau (2001) UV/X-ray background",
+   "pdf": [
+    "Haardt&Madau(2001)"
+   ],
+   "html": [
+    "Haardt&Madau(2001)"
+   ]
+  },
+  {
+   "id": "ds12_tsn",
+   "paper": "dv_schaye2012",
+   "where": "Sec. 2",
+   "statement": "thermal SN energy injected stochastically at age t_SN = 3e7 yr",
+   "pdf": [
+    "tSN=3\u00d7107yr"
+   ],
+   "html": [
+    "t_SN=3\\times10^7yr"
+   ]
+  },
+  {
+   "id": "b22_eta",
+   "paper": "borrow2022",
+   "where": "Sec. 2, Eq. 7",
+   "statement": "smoothing-length resolution eta = 1.2",
+   "pdf": [
+    "herewechoose\u03b7=1.2"
+   ],
+   "html": [
+    "herewechoose\\eta=1.2"
+   ],
+   "code": "YML('resolution_eta')==1.2"
+  },
+  {
+   "id": "b01_alpha",
+   "paper": "bullock2001",
+   "where": "Sec. 4",
+   "statement": "j(r) \u221d r^alpha, alpha = 1.1 \u00b1 0.3",
+   "pdf": [
+    "\u03b1=1.1\u00b10.3"
+   ],
+   "html": [
+    "\\alpha=1.1\u00b10.3"
+   ],
+   "code": "I.ALPHA_J==1.1"
+  },
+  {
+   "id": "k07_hydrostatic",
+   "paper": "kaufmann2007",
+   "where": "Eq. 1",
+   "statement": "T(r) = (mu/k_B)(1/rho_h) int_r^inf rho_h G M/r^2 dr",
+   "pdf": [
+    "T(r)=",
+    "GM(r)"
+   ],
+   "html": [
+    "T(r)=\\frac\\muk_B\\frac1\\rho_h(r)\\int_r^\\infty\\rho_h(r)\\fracGM(r)r^2dr"
+   ],
+   "window": 200,
+   "code": "kaufmann_check()"
+  },
+  {
+   "id": "k07_norot_dm",
+   "paper": "kaufmann2007",
+   "where": "Sec. 2",
+   "statement": "gas j \u221d r^1.0, DM halo has no angular momentum",
+   "pdf": [
+    "j\u221dr1.0,whereasthedarkmatterhalohasnoangular"
+   ],
+   "html": [
+    "j\\proptor^1.0,whereasthedarkmatterhalohasnoangularmomentum"
+   ]
+  },
+  {
+   "id": "kmm04_trunc",
+   "paper": "kazantzidis2004",
+   "where": "Eqs. 2-3",
+   "statement": "rho(r>r_vir) = rho_vir (r/r_vir)^eps exp(-(r-r_vir)/r_decay), eps = (-gamma - beta c^alpha)/(1+c^alpha) + r_vir/r_decay",
+   "pdf": [
+    "werequirethelogarithmicslopetheretobe",
+    "continuous.Thisimplies"
+   ],
+   "html": [
+    "\\epsilon=\\frac-\\gamma-\\betac^\\alpha1+c^\\alpha+\\fracr_virr_decay",
+    "exp(-\\fracr-r_virr_decay)"
+   ],
+   "window": 1500,
+   "code": "abs(I.Profile(1e12,200.,8.,0.16).eps-((-1-3*8.)/(1+8.)+10.))<1e-12 and I.R_DECAY_FRAC==0.1"
+  },
+  {
+   "id": "kmm04_rdecay",
+   "paper": "kazantzidis2004",
+   "where": "Sec. 2.1",
+   "statement": "r_decay = 0.1 r_vir for a MW-sized halo",
+   "pdf": [
+    "rdecay=0.1rvir"
+   ],
+   "html": [
+    "r_decay=0.1r_vir"
+   ]
+  },
+  {
+   "id": "kmm04_eddington",
+   "paper": "kazantzidis2004",
+   "where": "Eq. 6",
+   "statement": "Eddington inversion f = 1/(sqrt8 pi^2)[...]",
+   "pdf": [
+    "Eddington1916"
+   ],
+   "html": [
+    "f(Q)=\\frac1\\sqrt8\\pi^2"
+   ],
+   "window": 300,
+   "code": "eddington_check()"
+  },
+  {
+   "id": "l20_mu",
+   "paper": "ludlow2020",
+   "where": "Sec. 3 (Fig. 5 discussion)",
+   "statement": "mu = m_DM/m_gas \u2248 5.3 causes spurious DM\u2192gas energy transfer that inflates galaxy sizes",
+   "pdf": [
+    "\u22485.3",
+    "spurioustransferofenergyfromDMtogasparticles"
+   ],
+   "html": [
+    "\\approx5.3",
+    "spurioustransferofenergyfromDMtogasparticlesthatartificiallyinflatesgalaxysizes"
+   ],
+   "window": 400,
+   "code": "abs(MI.RES['recal']['m_gas']*(1-0.1581)/0.1581/MI.RES['recal']['m_gas']-5.33)<0.02"
+  },
+  {
+   "id": "s24_softening",
+   "paper": "schaller2024",
+   "where": "Sec. 4.1",
+   "statement": "softened point mass: density W(r, H = 3 eps_Plummer), Wendland C2: 21/(2 pi H^3)(4u^5-15u^4+20u^3-10u^2+1) for u<1",
+   "pdf": [
+    "3\ud835\udf16Plummer",
+    "4\ud835\udc625-15\ud835\udc624+20\ud835\udc623-10\ud835\udc622+1"
+   ],
+   "html": [
+    "W(\\mathbfr,3\\epsilon_Plummer)",
+    "\\frac212\\piH^3",
+    "4u^5-15u^4+20u^3-10u^2+1"
+   ],
+   "window": 400,
+   "code": "abs(np.trapezoid(4*np.pi*np.linspace(0,2.1,20001)**2*I.wendland_c2(np.linspace(0,2.1,20001),2.1),np.linspace(0,2.1,20001))-1)<1e-6"
+  },
+  {
+   "id": "s15_reion",
+   "paper": "schaye2015",
+   "where": "Sec. 4.2",
+   "statement": "H reionization at z = 11.5; He II heat in a Gaussian centred on z = 3.5, sigma(z) = 0.5; 2 eV per proton mass (inactive in the non-cosmological run)",
+   "pdf": [
+    "z=11.5",
+    "z=3.5",
+    "2eVperprotonmass"
+   ],
+   "html": [
+    "z=11.5",
+    "z=3.5",
+    "2eVperprotonmass"
+   ],
+   "code": "YML('H_reion_z')==11.5 and YML('He_reion_z_centre')==3.5 and YML('He_reion_z_sigma')==0.5 and YML('H_reion_eV_p_H')==2.0 and YML('He_reion_eV_p_H')==2.0",
+   "window": 1500
+  },
+  {
+   "id": "da12_c2_gamma",
+   "paper": "dehnen_aly2012",
+   "where": "Table 1",
+   "statement": "Wendland C2 kernel (1-r)^4 (1+4r); support H = 1.936492 h in 3D (used for the projected-kernel rendering of the N-body movie)",
+   "pdf": [
+    "(1+4r)",
+    "1.936492"
+   ],
+   "html": [
+    "1.936492"
+   ],
+   "code": "__import__('make_nbody_movie').GAMMA_C2==1.936492"
+  },
+  {
+   "id": "ludlow21_mdm",
+   "paper": "ludlow2021",
+   "where": "Abstract",
+   "statement": "Spurious collisional heating is determined by the DM particle mass and is largely insensitive to the stellar particle mass",
+   "pdf": [
+    "determined by the mass of dark matter halo particles",
+    "largely insensitive to the",
+    "stellar particle mass"
+   ],
+   "html": [
+    "determined by the mass of dark matter halo particles",
+    "largely insensitive to the",
+    "stellar particle mass"
+   ],
+   "window": 400
+  },
+  {
+   "id": "ludlow21_rate",
+   "paper": "ludlow2021",
+   "where": "Sec. 4.1",
+   "statement": "Velocity dispersions increase at a rate proportional to the DM particle mass",
+   "pdf": [
+    "velocity dispersion profiles have",
+    "creased at a rate proportional to the DM particle mass"
+   ],
+   "html": [
+    "velocity dispersion profiles have",
+    "creased at a rate proportional to the DM particle mass"
+   ],
+   "window": 300
+  },
+  {
+   "id": "colibre_dm4",
+   "paper": "colibre2026",
+   "where": "Abstract",
+   "statement": "COLIBRE supersamples dark matter by a factor 4 to suppress spurious energy transfer from DM to stars",
+   "pdf": [
+    "spurious transfer of energy from dark matter to stars",
+    "supersampled by a factor 4"
+   ],
+   "html": [
+    "spurious transfer of energy from dark matter to stars",
+    "supersampled by a factor 4"
+   ],
+   "code": "MI.COLIBRE_DM_SUPERSAMPLE == 4"
+  },
+  {
+   "id": "s15_cosmology",
+   "paper": "schaye2015",
+   "where": "Table 1",
+   "statement": "EAGLE cosmology: Omega_m = 0.307, Omega_b = 0.04825 (Planck 2013); our Planck18 m_dm/m_g is 0.6-0.7% lower",
+   "pdf": [
+    "0.307",
+    "0.04825"
+   ],
+   "html": [
+    "0.307",
+    "0.04825"
+   ],
+   "window": 400,
+   "code": "abs((1-cosmo.F_BARYON)/cosmo.F_BARYON / (9.70e6/1.81e6) - 1) < 0.01"
+  }
+ ]
+}

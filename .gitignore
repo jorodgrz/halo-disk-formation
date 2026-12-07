@@ -1,0 +1,58 @@
+# What goes to GitHub: code, tests, docs, figures, reports, and the small per-snapshot measurements
+# (nbody/run/*/full/reduced/q_*.npz) that robustness.py needs. Everything large, copyrighted or machine-specific
+# stays local.
+
+# OS and editors
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local editor-assistant settings
+.claude/settings.local.json
+
+# Papers (copyrighted; scripts/fetch_literature.py downloads them for private use)
+literature/pdf/
+literature/html/
+literature/text/
+# Rewritten on every test run and quotes passages from the papers
+literature/verification.md
+
+# Local notes and raw tables (equilibrium_summary.md and fig_n0 have the results)
+literature.md
+outputs/nbody/equilibrium_ref.md
+outputs/nbody/equilibrium_ref_adiabatic_nodiff.md
+outputs/nbody/equilibrium_recal.md
+# Caption of the movie, which is not in the repo
+outputs/nbody/nbody_disk_ref_caption.md
+
+# SWIFT source (its own git repo) and the EAGLE tables; see nbody/build.md
+nbody/codes/
+nbody/tables/
+
+# Simulation output (~40 GB). SWIFT's own log and parameter files contain absolute local paths, so only the
+# IC metadata, the per-snapshot measurements and the robustness summary are kept.
+nbody/run/*
+!nbody/run/robustness_summary.json
+!nbody/run/ref/
+!nbody/run/ref_s2/
+!nbody/run/ref_s3/
+!nbody/run/ref_dm4/
+!nbody/run/recal/
+nbody/run/*/*
+!nbody/run/*/ics_metadata.json
+!nbody/run/*/full/
+nbody/run/*/full/*
+!nbody/run/*/full/reduced/
+nbody/run/*/full/reduced/*
+!nbody/run/*/full/reduced/q_*.npz
+
+# Large files (the 67 MB movie can go on a GitHub release instead)
+*.mp4
+*.hdf5

@@ -1,0 +1,21 @@
+{
+ "nbody_movie": {
+  "file": "outputs/nbody/nbody_disk_ref.mp4",
+  "frame": "3840x2160",
+  "fps": 30,
+  "per_snap": 4,
+  "frames": 1661,
+  "t_end_gyr": 10.000000336947283,
+  "panel_half_width_kpc": 25.0,
+  "pixel_kpc": 0.026041666666666668,
+  "quantity": "projected baryonic surface density, gas + stars [Msun/kpc^2]",
+  "log10_sigma_range": [
+   6.5,
+   9.2
+  ],
+  "kernel": "Wendland C2, H = 1.936492 h (Dehnen & Aly 2012 Table 1)",
+  "interpolation": "cubic Hermite in simulated x and v between 25-Myr snapshots (display only)",
+  "camera_smoothing_snaps": 4.0,
+  "rendered": "2026-12-05T02:03:26"
+ }
+}

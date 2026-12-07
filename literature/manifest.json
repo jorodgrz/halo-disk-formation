@@ -1,0 +1,157 @@
+{
+ "_comment": "Papers whose equations/values are used in code or validation. key -> arXiv id. Fetched by scripts/fetch_literature.py into literature/{pdf,html,text}/. Bibliographic records verified against the arXiv API and Crossref.",
+ "papers": {
+  "planck2018": {
+   "arxiv": "1807.06209",
+   "cite": "Planck Collaboration 2020, A&A 641, A6"
+  },
+  "bryan_norman1998": {
+   "arxiv": "astro-ph/9710107",
+   "cite": "Bryan & Norman 1998, ApJ 495, 80"
+  },
+  "nfw1997": {
+   "arxiv": "astro-ph/9611107",
+   "cite": "Navarro, Frenk & White 1997, ApJ 490, 493"
+  },
+  "dutton_maccio2014": {
+   "arxiv": "1402.7073",
+   "cite": "Dutton & Maccio 2014, MNRAS 441, 3359"
+  },
+  "fakhouri2010": {
+   "arxiv": "1001.2304",
+   "cite": "Fakhouri, Ma & Boylan-Kolchin 2010, MNRAS 406, 2267"
+  },
+  "bullock2001": {
+   "arxiv": "astro-ph/0011001",
+   "cite": "Bullock et al. 2001, ApJ 555, 240"
+  },
+  "mmw1998": {
+   "arxiv": "astro-ph/9707093",
+   "cite": "Mo, Mao & White 1998, MNRAS 295, 319"
+  },
+  "gnedin2004": {
+   "arxiv": "astro-ph/0406247",
+   "cite": "Gnedin et al. 2004, ApJ 616, 16"
+  },
+  "kennicutt1998": {
+   "arxiv": "astro-ph/9712213",
+   "cite": "Kennicutt 1998, ApJ 498, 541"
+  },
+  "madau_dickinson2014": {
+   "arxiv": "1403.0007",
+   "cite": "Madau & Dickinson 2014, ARA&A 52, 415"
+  },
+  "mqt2005": {
+   "arxiv": "astro-ph/0406070",
+   "cite": "Murray, Quataert & Thompson 2005, ApJ 618, 569"
+  },
+  "moster2013": {
+   "arxiv": "1205.5807",
+   "cite": "Moster, Naab & White 2013, MNRAS 428, 3121"
+  },
+  "bhg2016": {
+   "arxiv": "1602.07702",
+   "cite": "Bland-Hawthorn & Gerhard 2016, ARA&A 54, 529"
+  },
+  "kravtsov2013": {
+   "arxiv": "1212.2980",
+   "cite": "Kravtsov 2013, ApJL 764, L31"
+  },
+  "dekel_birnboim2006": {
+   "arxiv": "astro-ph/0412300",
+   "cite": "Dekel & Birnboim 2006, MNRAS 368, 2"
+  },
+  "vdkf2011": {
+   "arxiv": "1101.1771",
+   "cite": "van der Kruit & Freeman 2011, ARA&A 49, 301"
+  },
+  "makino1998": {
+   "arxiv": "astro-ph/9710344",
+   "cite": "Makino, Sasaki & Suto 1998, ApJ 497, 555"
+  },
+  "ubler2019": {
+   "arxiv": "1906.02737",
+   "cite": "Ubler et al. 2019, ApJ 880, 48"
+  },
+  "narayan_jog2002": {
+   "arxiv": "astro-ph/0210239",
+   "cite": "Narayan & Jog 2002, A&A 394, 89"
+  },
+  "bird2013": {
+   "arxiv": "1301.0620",
+   "cite": "Bird et al. 2013, ApJ 773, 43"
+  },
+  "schaller2024": {
+   "arxiv": "2305.13380",
+   "cite": "Schaller et al. 2024, MNRAS 530, 2378 (SWIFT)"
+  },
+  "borrow2022": {
+   "arxiv": "2012.03974",
+   "cite": "Borrow, Schaller, Bower et al. 2022, MNRAS 511, 2367 (SPHENIX)"
+  },
+  "schaye2015": {
+   "arxiv": "1407.7040",
+   "cite": "Schaye et al. 2015, MNRAS 446, 521 (EAGLE)"
+  },
+  "crain2015": {
+   "arxiv": "1501.01311",
+   "cite": "Crain et al. 2015, MNRAS 450, 1937 (EAGLE calibration)"
+  },
+  "wiersma2009a": {
+   "arxiv": "0807.3748",
+   "cite": "Wiersma, Schaye & Smith 2009, MNRAS 393, 99 (cooling)"
+  },
+  "wiersma2009b": {
+   "arxiv": "0902.1535",
+   "cite": "Wiersma, Schaye, Theuns et al. 2009, MNRAS 399, 574 (enrichment)"
+  },
+  "schaye_dv2008": {
+   "arxiv": "0709.0292",
+   "cite": "Schaye & Dalla Vecchia 2008, MNRAS 383, 1210 (SF law)"
+  },
+  "dv_schaye2012": {
+   "arxiv": "1203.5667",
+   "cite": "Dalla Vecchia & Schaye 2012, MNRAS 426, 140 (thermal feedback)"
+  },
+  "schaye2004": {
+   "arxiv": "astro-ph/0205125",
+   "cite": "Schaye 2004, ApJ 609, 667 (SF threshold)"
+  },
+  "kaufmann2007": {
+   "arxiv": "astro-ph/0601115",
+   "cite": "Kaufmann, Mayer, Wadsley et al. 2007, MNRAS 375, 53"
+  },
+  "kazantzidis2004": {
+   "arxiv": "astro-ph/0309517",
+   "cite": "Kazantzidis, Magorrian & Moore 2004, ApJ 601, 37"
+  },
+  "power2003": {
+   "arxiv": "astro-ph/0201544",
+   "cite": "Power, Navarro, Jenkins et al. 2003, MNRAS 338, 14"
+  },
+  "ludlow2020": {
+   "arxiv": "1908.05019",
+   "cite": "Ludlow, Schaye, Schaller et al. 2020, MNRAS 493, 2926 (spurious heating)"
+  },
+  "dehnen_aly2012": {
+   "arxiv": "1204.2471",
+   "cite": "Dehnen & Aly 2012, MNRAS 425, 1068 (Wendland kernels)"
+  },
+  "ludlow2019": {
+   "arxiv": "1903.10110",
+   "cite": "Ludlow, Schaye, Schaller & Richings 2019, MNRAS 488, L123"
+  },
+  "ludlow2021": {
+   "arxiv": "2105.03561",
+   "cite": "Ludlow, Fall, Schaye & Obreschkow 2021, MNRAS 508, 5114"
+  },
+  "wilkinson2023": {
+   "arxiv": "2208.07623",
+   "cite": "Wilkinson et al. 2023, MNRAS 519, 5942"
+  },
+  "colibre2026": {
+   "arxiv": "2508.21126",
+   "cite": "Schaye et al. 2026, MNRAS 548, stag375"
+  }
+ }
+}
