@@ -14,8 +14,9 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 
-# Local editor-assistant settings
-.claude/settings.local.json
+# Local editor-assistant files
+CLAUDE.md
+.claude/
 
 # Papers (copyrighted; scripts/fetch_literature.py downloads them for private use)
 literature/pdf/
